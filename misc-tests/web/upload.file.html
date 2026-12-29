@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image File Input Display</title>
+</head>
+<body>
+<form id="myform">
+    <input type="file" id="myimg" accept="image/*,.grb" capture="camera" onchange="readURL(this)" />
+    <br/><br/>
+
+    <img id="myid" src="#" alt="Selected image" style="max-width: 300px; display: none; border: 1px solid #ccc;" />
+
+    <span id="file-url" style="font-family: courier"></span>
+</form>
+
+<script>
+    function readURL(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                document.getElementById('myid').src = e.target.result;
+                document.getElementById('file-url').innerHTML = e.target.result;
+
+                document.getElementById('myid').style.display = 'block';
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    </script>
+</body>
+</html>
